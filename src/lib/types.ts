@@ -1,0 +1,15 @@
+export type Role = 'super_admin' | 'manager' | 'employee'
+export type ViewKey = 'dashboard' | 'tasks' | 'projects' | 'employees' | 'attendance' | 'chat' | 'calendar' | 'documents' | 'reports' | 'assistant'
+export type Profile = { id: string; email: string; fullName: string; role: Role; title: string; department: string; status: string; location?: string; avatarUrl?: string; joinedAt: string; lastSeenAt: string }
+export type Project = { id: string; name: string; client: string; description: string; status: string; color: string; progress: number; budget: number; dueDate?: string; ownerId?: string }
+export type Task = { id: string; projectId?: string; title: string; description: string; status: 'backlog' | 'todo' | 'in_progress' | 'review' | 'done'; priority: 'low' | 'medium' | 'high' | 'urgent'; assigneeId?: string; reporterId?: string; dueDate?: string; labels: string[]; updatedAt: string; completedAt?: string }
+export type Comment = { id: string; taskId: string; authorId?: string; body: string; createdAt: string }
+export type Attendance = { id: string; profileId: string; workDate: string; punchIn: string; punchOut?: string; workMinutes: number; note: string }
+export type Leave = { id: string; profileId: string; type: string; startDate: string; endDate: string; reason: string; status: string; createdAt: string }
+export type Channel = { id: string; name: string; description: string }
+export type Message = { id: string; channelId: string; authorId?: string; body: string; attachmentUrl?: string; createdAt: string }
+export type CalendarEvent = { id: string; title: string; description: string; startAt: string; endAt: string; color: string; projectId?: string }
+export type DocumentRecord = { id: string; name: string; url: string; mimeType: string; size: number; projectId?: string; uploadedBy?: string; createdAt: string }
+export type Notification = { id: string; title: string; body: string; kind: string; readAt?: string; createdAt: string }
+export type Activity = { id: string; actorId?: string; action: string; entityType: string; entityId?: string; detail: string; createdAt: string }
+export type WorkspaceData = { team: Profile[]; projects: Project[]; tasks: Task[]; comments: Comment[]; attendance: Attendance[]; leaves: Leave[]; channels: Channel[]; messages: Message[]; events: CalendarEvent[]; documents: DocumentRecord[]; notifications: Notification[]; activity: Activity[] }
